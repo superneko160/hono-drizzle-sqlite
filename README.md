@@ -47,8 +47,39 @@ pnpm dev
 
 ## API エンドポイント
 
-- `GET /users`: 全ユーザを取得
-- `GET /users/:id`: 特定のユーザを取得
+### 全ユーザ取得
+
+```sh
+curl http://localhost:3000/users
+```
+
+### 特定のユーザ取得
+
+```sh
+curl http://localhost:3000/users/1
+```
+
+### ユーザ作成
+
+```sh
+curl -X POST http://localhost:3000/users \
+-H "Content-Type: application/json" \
+-d '{"name": "Alice", "email": "alice@example.com"}'
+```
+
+### ユーザ更新
+
+```sh
+curl -X PATCH http://localhost:3000/users/1 \
+-H "Content-Type: application/json" \
+-d '{"name": "John Smith", "email": "john.smith@example.com"}'
+```
+
+### ユーザ削除
+
+```sh
+curl -X DELETE http://localhost:3000/users/1
+```
 
 ## 技術スタック
 
