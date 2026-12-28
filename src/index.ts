@@ -4,6 +4,11 @@ import { users } from "./db/schema";
 import { eq } from "drizzle-orm";
 import { serve } from "@hono/node-server";
 
+type UserRequestBody = {
+    name?: string;
+    email?: string;
+};
+
 const app = new Hono();
 
 // 全ユーザのデータを取得するAPI
@@ -41,7 +46,7 @@ app.get("/users/:id", async (c) => {
 // ユーザを作成するAPI
 app.post("/users", async (c) => {
     try {
-        const body = await c.req.json();
+        const body = await c.req.json<UserRequestBody>();
         const { name, email } = body;
 
         if (!name || !email) {
@@ -66,7 +71,7 @@ app.patch("/users/:id", async (c) => {
         return c.json({ error: "Invalid ID" }, 400);
     }
 
-    const body = await c.req.json();
+    const body = await c.req.json<UserRequestBody>();
     const { name, email } = body;
 
     if (!name && !email) {
